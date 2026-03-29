@@ -1,0 +1,19 @@
+#!/usr/bin/env python3
+from config import BEAT_SEC, FPS, WORDS, PASSION_HOLD
+
+WORD_START_BEATS = []
+_b = 0.0
+for beats in ([2.0, 2.0] + [1.0] * 4 + [0.5] * 8 + [0.25] * 16):
+    WORD_START_BEATS.append(_b)
+    _b += beats
+WORD_START_BEATS.append(16.0)
+PASSION_START_BEATS = 16.0
+
+WORD_START_FRAMES = [round(b * BEAT_SEC * FPS) for b in WORD_START_BEATS]
+PASSION_START_FRAME_OFFSET = round(PASSION_START_BEATS * BEAT_SEC * FPS)
+WORD_FRAMES = [
+    WORD_START_FRAMES[i + 1] - WORD_START_FRAMES[i]
+    for i in range(len(WORD_START_FRAMES) - 1)
+]
+WORD_FRAMES.append(PASSION_START_FRAME_OFFSET - WORD_START_FRAMES[-1])
+PASSION_HOLD_FRAMES = round(PASSION_HOLD * FPS)

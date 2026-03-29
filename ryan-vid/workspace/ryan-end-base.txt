@@ -1,0 +1,4 @@
+A screen recording of a video editing session on a MacBook, showing footage being worked on in a video editing application. Text overlays read "follow along..." and "let's build some cool shit." The video ends with 1 second of the Rytech logo (white logo on black background).
+
+Derived from: footage/Ryan-base.mp4
+Change: Trimmed the Rytech logo outro from ~2.5 seconds down to 1 second (cut at 26.03s).
